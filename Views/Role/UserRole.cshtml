@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Role Model - User";
+    var userPermissions = ViewBag.UserPermissions as IEnumerable<net.Models.UserPer>;
+}
+<h2>Quyền của bạn</h2>
+<ul>
+@foreach (var up in userPermissions)
+{
+    <li>Permission ID: @up.Id_Per - Licensed: @up.Licensed</li>
+}
+</ul>

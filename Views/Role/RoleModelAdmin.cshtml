@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Role Model - Admin";
+    var permissions = ViewBag.Permissions as IEnumerable<net.Models.Permission>;
+    var actions = ViewBag.Actions as IEnumerable<net.Models.Actions>;
+}
+<h2>Quản lý phân quyền</h2>
+@foreach (var per in permissions)
+{
+    <div>
+        <strong>@per.Name_Per</strong>
+        <ul>
+        @foreach (var act in actions)
+        {
+            <li>@act.Action_Name (@act.Action_Role)
+                <!-- Thêm form chỉnh sửa quyền tại đây -->
+            </li>
+        }
+        </ul>
+    </div>
+}
